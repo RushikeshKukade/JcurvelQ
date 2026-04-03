@@ -1,0 +1,157 @@
+[
+  {
+    "type": "run_started",
+    "run_id": "r_002",
+    "query": "Analyse Meta's capex trajectory vs peers and implications for FCF (2020–2024)",
+    "timestamp": 1700100000000,
+    "_delay": 0
+  },
+  {
+    "type": "agent_thought",
+    "task_id": "coordinator",
+    "thought": "Breaking into: (1) Meta capex fetch, (2) peer capex fetches in parallel, (3) FCF impact analysis, (4) synthesis.",
+    "timestamp": 1700100001000,
+    "_delay": 900
+  },
+  {
+    "type": "task_spawned",
+    "task_id": "e_001",
+    "label": "Fetch Meta 10-K capex data (2020–2024)",
+    "agent": "filing_fetcher",
+    "spawned_by": "coordinator",
+    "parallel_group": null,
+    "depends_on": [],
+    "timestamp": 1700100002000,
+    "_delay": 1400
+  },
+  {
+    "type": "task_update",
+    "task_id": "e_001",
+    "status": "running",
+    "error": null,
+    "reason": null,
+    "message": null,
+    "timestamp": 1700100002200,
+    "_delay": 1600
+  },
+  {
+    "type": "tool_call",
+    "task_id": "e_001",
+    "tool": "sec_edgar_search",
+    "input_summary": "ticker=META, form=10-K, years=2020–2024, fields=capex,fcf",
+    "timestamp": 1700100003000,
+    "_delay": 2400
+  },
+  {
+    "type": "tool_result",
+    "task_id": "e_001",
+    "tool": "sec_edgar_search",
+    "output_summary": "5 filings found. Capex: 2020 $15.1B → 2024 $37.3B (+147%).",
+    "timestamp": 1700100005000,
+    "_delay": 3800
+  },
+  {
+    "type": "partial_output",
+    "task_id": "e_001",
+    "content": "Meta capex: 2020 $15.1B → 2022 $31.4B → 2024 $37.3B. FCF compressed significantly in 2022 before recovering.",
+    "is_final": false,
+    "quality_score": null,
+    "timestamp": 1700100007000,
+    "_delay": 5200
+  },
+  {
+    "type": "partial_output",
+    "task_id": "e_001",
+    "content": "Meta capex has tripled since 2020, driven by data centre build-out and Reality Labs hardware. FCF margin fell from 27% to 11% in 2022 before recovering to 24% in 2024.",
+    "is_final": true,
+    "quality_score": 0.89,
+    "timestamp": 1700100009000,
+    "_delay": 6800
+  },
+  {
+    "type": "task_update",
+    "task_id": "e_001",
+    "status": "complete",
+    "error": null,
+    "reason": null,
+    "message": null,
+    "timestamp": 1700100009100,
+    "_delay": 6900
+  },
+  {
+    "type": "task_spawned",
+    "task_id": "e_002",
+    "label": "Fetch Amazon capex data (2020–2024)",
+    "agent": "filing_fetcher",
+    "spawned_by": "coordinator",
+    "parallel_group": "peer_capex",
+    "depends_on": ["e_001"],
+    "timestamp": 1700100010000,
+    "_delay": 7500
+  },
+  {
+    "type": "task_spawned",
+    "task_id": "e_003",
+    "label": "Fetch Microsoft capex data (2020–2024)",
+    "agent": "filing_fetcher",
+    "spawned_by": "coordinator",
+    "parallel_group": "peer_capex",
+    "depends_on": ["e_001"],
+    "timestamp": 1700100010000,
+    "_delay": 7500
+  },
+  {
+    "type": "task_spawned",
+    "task_id": "e_004",
+    "label": "FCF impact analysis across peers",
+    "agent": "analysis_agent",
+    "spawned_by": "coordinator",
+    "parallel_group": null,
+    "depends_on": ["e_001", "e_002", "e_003"],
+    "timestamp": 1700100010000,
+    "_delay": 7500
+  },
+  {
+    "type": "task_update",
+    "task_id": "e_002",
+    "status": "running",
+    "error": null,
+    "reason": null,
+    "message": null,
+    "timestamp": 1700100010200,
+    "_delay": 7700
+  },
+  {
+    "type": "task_update",
+    "task_id": "e_003",
+    "status": "running",
+    "error": null,
+    "reason": null,
+    "message": null,
+    "timestamp": 1700100010200,
+    "_delay": 7700
+  },
+  {
+    "type": "tool_call",
+    "task_id": "e_002",
+    "tool": "sec_edgar_search",
+    "input_summary": "ticker=AMZN, form=10-K, years=2020–2024, fields=capex,fcf",
+    "timestamp": 1700100011000,
+    "_delay": 8400
+  },
+  {
+    "type": "tool_call",
+    "task_id": "e_003",
+    "tool": "sec_edgar_search",
+    "input_summary": "ticker=MSFT, form=10-K, years=2020–2024, fields=capex,fcf",
+    "timestamp": 1700100011200,
+    "_delay": 8600
+  },
+  {
+    "type": "run_error",
+    "run_id": "r_002",
+    "message": "Coordinator encountered an unrecoverable error: SEC EDGAR API returned 503 Service Unavailable. Partial results may be available.",
+    "timestamp": 1700100012000,
+    "_delay": 9800
+  }
+]
